@@ -3,7 +3,9 @@
 A static editor for the San Diego Comic-Con vector maps, served by GitHub Pages
 from this repository. It loads the generated map data in `data/`, applies the
 manual-edit patch in `data/edits-cci26.json`, and lets you trim paths, delete
-elements, move/edit labels, and drag booth-polygon and room-zone vertices.
+elements, move/edit labels, drag booth-polygon and room-zone vertices, rotate
+individual elements or whole layers, edit path vertices, and add/move/remove
+room-zone cells.
 
 The important design point: **manual edits are saved as a patch, not by
 rewriting the generated data files.** When the floorplan pipeline regenerates
@@ -15,6 +17,8 @@ generation, so corrections carry over instead of being overwritten.
 | Path | What it is |
 |---|---|
 | `index.html`, `editor.css`, `editor.js` | The editor. Plain HTML/CSS/JS, no build step, no external dependencies. |
+| `editor-core.js` | Pure patch/path-geometry logic shared by the editor and the Node tests. Loaded before `editor.js`; also requireable from Node. |
+| `tests/editor-core.test.js` | Node tests for `editor-core.js` (no dependencies): `node tests/editor-core.test.js`. |
 | `data/vector-data.json` | Exhibit Hall PDF vector paths (grouped by style) + text-layer labels. |
 | `data/levels.json` | Mezzanine (470 paths) and Upper Level (1,455 paths) Facility Guide vectors, room zones, markers. |
 | `data/exhibitors.json` | GoExpo CCI26 directory join (1,064 of 1,084 booths matched). |
@@ -33,6 +37,27 @@ generation, so corrections carry over instead of being overwritten.
   - **Delete selected** removes it via the patch.
   - Drag a selected label to move it; use the label-text box to rename it.
   - Drag the round handles to move booth-polygon vertices or room-zone corners.
+  - **Rotate selected (saved)** in the inspector sets an element rotation by
+    angle, or drag the blue handle above the selection. Works for paths,
+    labels, room labels, booth polygons, and room zones. Rotating a booth
+    also rotates its outline path. Clear removes the rotation.
+  - A selected **path** shows vertex handles (blue = curve control points).
+    Click a handle to select the vertex, drag to move it, **Delete vertex**
+    to remove it (control points can't be deleted; deleting a curve end
+    point removes the whole curve segment), translate by dx/dy, or drag the
+    path body to translate it. Vertex/translate edits are stored as a
+    replacement path `d` (`pathEdits`) and clear any element rotation on
+    that path, since the rotation is baked into the new geometry.
+  - A selected **room zone** shows its cells: click a cell to select it
+    (the inspector shows the cell number), drag the cell body to move it,
+    drag corner handles to resize, **Add cell…** then drag a rectangle to
+    add a cell, or **Remove selected cell**. Plain original cells keep the
+    old corner `vertexMoves` recording; added/moved/rotated cells are
+    stored as `cellEdits` polygons.
+- **Rotate layer (saved)** in the left panel rotates a whole layer
+  (paths/labels on every level, booth polygons on Exhibit Hall, room zones
+  on Mezzanine/Upper) around the page centre and saves it in the patch.
+  This is separate from the view rotation, which is never saved.
 - **Check mode** flags booth labels whose centre sits outside their booth
   polygon and duplicate booth numbers. Click an issue to jump to that booth.
 - The **Changes** panel lists every patch operation in plain language and marks
@@ -99,6 +124,25 @@ overwriting their change.
      "points": [[11, 20], [30, 20], [30, 40], [10, 40]]},
     {"kind": "room", "level": "upper", "venue": "Room 6A", "cell": 0, "corner": 0,
      "from": [100, 200], "to": [101, 200]}
+  ],
+  "rotations": [
+    {"kind": "room", "level": "upper", "venue": "Room 6A", "center": [572, 253], "degrees": 15},
+    {"kind": "path", "level": "upper", "index": 45, "fingerprint": "…", "center": [175, 352], "degrees": -5},
+    {"kind": "label", "level": "exhibit", "index": 123, "fingerprint": "…", "center": [100, 200], "degrees": 90},
+    {"kind": "roomLabel", "level": "upper", "venue": "Room 6A", "center": [572, 253], "degrees": 15},
+    {"kind": "booth", "level": "exhibit", "booth": "2329", "labelIndex": 123, "center": [100, 200], "degrees": 30},
+    {"kind": "layer", "level": "upper", "layer": "paths", "center": [396, 306], "degrees": -5}
+  ],
+  "cellEdits": [
+    {"level": "upper", "venue": "Room 6BCF", "action": "add", "id": "cell-…", "polygon": [[0, 0], [10, 0], [10, 10], [0, 10]]},
+    {"level": "upper", "venue": "Room 6BCF", "action": "move", "cell": 1, "from": [[0, 0], [10, 0], [10, 10], [0, 10]], "polygon": [[5, 0], [15, 0], [15, 10], [5, 10]]},
+    {"level": "upper", "venue": "Room 6BCF", "action": "remove", "cell": 2, "from": [[0, 0], [10, 0], [10, 10], [0, 10]]},
+    {"level": "upper", "venue": "Room 6BCF", "action": "move", "addedId": "cell-…", "polygon": [[5, 0], [15, 0], [15, 10], [5, 10]]},
+    {"level": "upper", "venue": "Room 6BCF", "action": "remove", "addedId": "cell-…"}
+  ],
+  "pathEdits": [
+    {"level": "upper", "index": 45, "fingerprint": "…", "d": "M 179.6,354.6 L 177.8,351.1 L 171.4,349.2 Z"},
+    {"level": "exhibit", "group": 12, "subpath": 34, "fingerprint": "…", "d": "M 0,0 L 10,0 L 10,10 Z"}
   ]
 }
 ```
@@ -127,6 +171,36 @@ after regeneration:
   (`0`=top-left, `1`=top-right, `2`=bottom-right, `3`=bottom-left).
 - **Room label moves** are stored as `dx`/`dy` and applied as a `labelOffset`
   on the room in the generated levels asset.
+- **Rotations** (`rotations`) carry the same identity fields as the other
+  ops for their element kind (`path`, `label`, `roomLabel`, `booth`,
+  `room`), plus `center` (the element bbox centre when applied; label
+  centre for labels) and `degrees`. Layer rotations use
+  `{"kind": "layer", "layer": "paths"|"labels"|"booths"|"rooms"}` with the
+  page centre; booths only on Exhibit Hall, rooms only on
+  Mezzanine/Upper, labels/paths on every level.
+- **Cell edits** (`cellEdits`) address room-zone cells as polygons in
+  pre-rotation (base) space. Original cells are addressed by their original
+  index (`cell`, with `from` = the original polygon); added cells get an
+  `id` on `add` and are later moved/removed by `addedId`.
+- **Path edits** (`pathEdits`) replace a path's whole `d` (fingerprint of
+  the *original* `d`), stored pre-layer-rotation. Editing vertices bakes in
+  and removes any element rotation on that path; if the result is back to
+  the unedited geometry the op is dropped.
+- Old patches without `rotations`/`cellEdits`/`pathEdits` keep working;
+  the editor defaults them to empty arrays.
+
+Application order (the editor renders exactly this): deletions win; then
+`labelEdits`/`vertexMoves`/`pathEdits`/`cellEdits`; then element rotations;
+then layer rotations. In detail: a path's effective `d` is base → booth
+`sourcePath` vertex moves → `pathEdit` replacement → element rotation →
+paths-layer rotation, and a booth's element/layer rotation also rotates its
+outline path. Booth polygons rotate after their vertex moves; room cells
+(base rects, or `cellPolygons` when present, as TL/TR/BR/BL polygons) take
+vertex moves and cell edits before room/rooms-layer rotation. Labels take
+their text/`dx`/`dy` edit, then element rotation around the op centre, then
+the labels layer rotates the anchor around the layer centre with total text
+rotation = element + layer degrees; room labels anchor on the largest
+effective cell polygon's bbox centre plus their offset.
 
 The regeneration pipeline (`generate_floorplans.py`, `--edits PATH`, defaulting
 to a local `edits-cci26.json`) applies this patch after generating assets. An

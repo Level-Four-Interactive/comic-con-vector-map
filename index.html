@@ -58,6 +58,27 @@
       </section>
 
       <section>
+        <h2>Rotate layer (saved)</h2>
+        <label for="layerRotateSelect">Layer</label>
+        <select id="layerRotateSelect">
+          <option value="paths">Paths</option>
+          <option value="labels">Labels</option>
+          <option value="booths">Booth polygons</option>
+          <option value="rooms">Room zones</option>
+        </select>
+        <label for="layerRotateAngle">Angle (degrees)</label>
+        <div class="inline-form">
+          <input id="layerRotateAngle" type="number" step="0.5" value="0">
+          <button id="applyLayerRotateBtn" type="button">Apply</button>
+        </div>
+        <div class="button-row">
+          <button id="clearLayerRotateBtn" type="button" disabled>Clear layer rotation</button>
+        </div>
+        <p id="layerRotateCurrent" class="hint">No saved rotation for this layer.</p>
+        <p class="hint">This rotates the whole layer around the page centre and <strong>is saved</strong> in the patch — unlike the view rotation above, which only changes what you see.</p>
+      </section>
+
+      <section>
         <h2>Checks</h2>
         <label><input type="checkbox" id="checkMode"> Show booth-label problems</label>
         <div id="checkResults" class="check-results" hidden></div>
@@ -92,6 +113,43 @@
           <button id="deleteBtn" class="danger" type="button" disabled>Delete selected</button>
         </div>
         <p class="hint">Drag a selected label to move it. Drag the round handles to move booth or room-zone vertices.</p>
+
+        <div id="rotationControls" hidden>
+          <h3>Rotate selected (saved)</h3>
+          <label for="rotateAngleInput">Angle (degrees)</label>
+          <div class="inline-form">
+            <input id="rotateAngleInput" type="number" step="0.5" value="0">
+            <button id="applyRotateBtn" type="button">Apply</button>
+          </div>
+          <div class="button-row">
+            <button id="clearRotateBtn" type="button" disabled>Clear rotation</button>
+          </div>
+          <p class="hint">Or drag the round handle above the selection on the canvas.</p>
+        </div>
+
+        <div id="pathControls" hidden>
+          <h3>Path vertices</h3>
+          <p id="vertexInfo" class="hint">Click a vertex handle to select it; drag to move it. Drag the path body to translate the whole path.</p>
+          <div class="button-row">
+            <button id="deleteVertexBtn" type="button" disabled>Delete vertex</button>
+          </div>
+          <label for="translateDxInput">Translate by dx, dy</label>
+          <div class="translate-form">
+            <input id="translateDxInput" type="number" step="0.5" value="0" aria-label="Translate dx">
+            <input id="translateDyInput" type="number" step="0.5" value="0" aria-label="Translate dy">
+            <button id="applyTranslateBtn" type="button">Apply</button>
+          </div>
+        </div>
+
+        <div id="roomControls" hidden>
+          <h3>Room cells</h3>
+          <p id="cellInfo" class="hint">Click a cell to select it; drag its body to move it, drag corner handles to resize.</p>
+          <div class="button-row">
+            <button id="addCellBtn" type="button">Add cell…</button>
+            <button id="removeCellBtn" type="button" disabled>Remove selected cell</button>
+          </div>
+          <p id="addCellHint" class="hint" hidden>Drag a rectangle on the canvas to place the new cell. Press Escape to cancel.</p>
+        </div>
       </section>
 
       <section class="diff-section">
@@ -116,6 +174,7 @@
     </form>
   </dialog>
 
+  <script src="editor-core.js"></script>
   <script src="editor.js"></script>
 </body>
 </html>

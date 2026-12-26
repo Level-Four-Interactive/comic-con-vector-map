@@ -1,1 +1,15 @@
-{"deletions":{"booths":[],"labels":[],"paths":[],"rooms":[]},"event":"cci26","labelEdits":[],"version":1,"vertexMoves":[]}
+{
+  "version": 1,
+  "event": "cci26",
+  "deletions": {
+    "paths": [],
+    "labels": [],
+    "booths": [],
+    "rooms": []
+  },
+  "labelEdits": [],
+  "vertexMoves": [],
+  "rotations": [],
+  "cellEdits": [],
+  "pathEdits": []
+}
