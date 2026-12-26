@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comic-Con Vector Map Editor</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Comic-Con Vector Map Editor</h1>
+      <p id="status" role="status">Loading map data…</p>
+    </div>
+    <div class="top-actions">
+      <button id="undoBtn" type="button" disabled>Undo</button>
+      <button id="redoBtn" type="button" disabled>Redo</button>
+      <button id="downloadBtn" type="button">Download patch</button>
+      <button id="saveBtn" class="primary" type="button">Save to GitHub</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel controls" aria-label="Editor controls">
+      <section>
+        <h2>Level</h2>
+        <div class="segmented" role="group" aria-label="Map level">
+          <button type="button" data-level="exhibit" aria-pressed="true">Exhibit Hall</button>
+          <button type="button" data-level="mezzanine" aria-pressed="false">Mezzanine</button>
+          <button type="button" data-level="upper" aria-pressed="false">Upper</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Layers</h2>
+        <label><input type="checkbox" id="layerPaths" checked> Paths</label>
+        <label><input type="checkbox" id="layerLabels" checked> Labels</label>
+        <label><input type="checkbox" id="layerBooths" checked> Booth polygons</label>
+        <label><input type="checkbox" id="layerRooms" checked> Room zones</label>
+        <p class="hint">Turn a layer off when it blocks selecting something underneath it.</p>
+      </section>
+
+      <section>
+        <h2>View</h2>
+        <div class="button-row">
+          <button id="zoomOutBtn" type="button">− Zoom</button>
+          <button id="zoomInBtn" type="button">+ Zoom</button>
+          <button id="fitBtn" type="button">Fit</button>
+        </div>
+        <label class="range-label" for="rotateRange">Rotate view <span id="rotateValue">0°</span></label>
+        <input id="rotateRange" type="range" min="-180" max="180" step="1" value="0">
+        <div class="button-row">
+          <button id="rotateLeftBtn" type="button">⟲ 15°</button>
+          <button id="rotateResetBtn" type="button">0°</button>
+          <button id="rotateRightBtn" type="button">⟳ 15°</button>
+        </div>
+        <p class="hint">Drag empty space to pan. Mouse wheel zooms. Rotation is view-only and is not saved in the patch.</p>
+      </section>
+
+      <section>
+        <h2>Checks</h2>
+        <label><input type="checkbox" id="checkMode"> Show booth-label problems</label>
+        <div id="checkResults" class="check-results" hidden></div>
+      </section>
+
+      <section>
+        <h2>GitHub token</h2>
+        <label for="tokenInput">Fine-grained token</label>
+        <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <div class="button-row">
+          <button id="forgetTokenBtn" type="button">Forget token</button>
+        </div>
+        <p class="hint">Stored only in this browser's localStorage and sent only to api.github.com when saving. See the README for token setup.</p>
+      </section>
+    </aside>
+
+    <section class="stage-wrap" aria-label="Map canvas">
+      <svg id="map" role="application" aria-label="Editable Comic-Con vector map"></svg>
+      <div id="loading" class="loading">Loading…</div>
+    </section>
+
+    <aside class="panel inspector" aria-label="Selection and changes">
+      <section>
+        <h2>Selection</h2>
+        <div id="selectionBox" class="selection-box">Click a path, label, booth polygon, or room zone.</div>
+        <label for="labelTextInput">Label text</label>
+        <div class="inline-form">
+          <input id="labelTextInput" type="text" disabled>
+          <button id="applyLabelBtn" type="button" disabled>Apply</button>
+        </div>
+        <div class="button-row">
+          <button id="deleteBtn" class="danger" type="button" disabled>Delete selected</button>
+        </div>
+        <p class="hint">Drag a selected label to move it. Drag the round handles to move booth or room-zone vertices.</p>
+      </section>
+
+      <section class="diff-section">
+        <h2>Changes</h2>
+        <p id="diffSummary" class="hint">No pending changes.</p>
+        <ol id="diffList" class="diff-list"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="saveDialog">
+    <form method="dialog" id="saveForm">
+      <h2>Save patch to GitHub</h2>
+      <p>This commits <code>data/edits-cci26.json</code> to <code>main</code> in Level-Four-Interactive/comic-con-vector-map.</p>
+      <label for="commitMessage">Commit message</label>
+      <input id="commitMessage" type="text" required>
+      <div id="saveError" class="error" role="alert" hidden></div>
+      <div class="dialog-actions">
+        <button value="cancel" type="submit">Cancel</button>
+        <button id="confirmSaveBtn" class="primary" value="save" type="submit">Commit patch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="editor.js"></script>
+</body>
+</html>
