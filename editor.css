@@ -32,13 +32,15 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 button.primary { background: var(--accent); border-color: var(--accent); color: white; font-weight: 700; }
 button.primary:hover:not(:disabled) { background: var(--accent-dark); }
 button.danger { color: var(--danger); border-color: #e0a49e; }
-input[type="text"], input[type="password"] {
+input[type="text"], input[type="password"], input[type="number"], select {
   width: 100%;
   border: 1px solid #b9b0aa;
   border-radius: 7px;
   padding: 8px 9px;
   background: white;
+  font: inherit;
 }
+select:disabled, input:disabled { opacity: .45; }
 .topbar {
   min-height: 72px;
   display: flex;
@@ -94,6 +96,16 @@ input[type="range"] { width: 100%; }
 .room-zone.selected { fill: rgba(180,35,24,.16); stroke: var(--accent); stroke-width: 2; }
 .selected-path { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; pointer-events: none; }
 .vertex-handle { fill: white; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: move; }
+.vertex-handle.control { fill: var(--blue); stroke: white; }
+.vertex-handle.vertex-selected { fill: var(--accent); stroke: white; }
+.vertex-handle.cell-selected { fill: var(--accent); stroke: white; }
+.rotate-handle { fill: white; stroke: var(--blue); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: grab; }
+.rotate-handle:active { cursor: grabbing; fill: var(--blue); }
+.rotate-connector { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.room-zone.cell-selected { stroke-width: 2.5; stroke-dasharray: 5 3; }
+.draw-cell-preview { fill: rgba(23,92,211,.18); stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.panel h3 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin: 16px 0 8px; }
+.translate-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; }
 .check-results { margin-top: 10px; font-size: 13px; }
 .check-results button { display: block; width: 100%; text-align: left; margin: 5px 0; }
 .selection-box {
