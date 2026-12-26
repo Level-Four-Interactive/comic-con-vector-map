@@ -1,0 +1,580 @@
+{
+  "levels": {
+    "upper": {
+      "page": 24,
+      "rooms": [
+        {
+          "venue": "Ballroom 20",
+          "label": "Ballroom 20",
+          "cells": [
+            [
+              354.0,
+              225.7,
+              403.9,
+              315.6
+            ]
+          ],
+          "events": 24,
+          "notes": "Merged: guide draws 20A/20B/20C/20D with dashed dividers (\"20B/20C cannot stand alone\", \"Alternative Wall Track\"); schedule treats Ballroom 20 as one venue. One zone cell = whole ballroom."
+        },
+        {
+          "venue": "Room 6A",
+          "label": "6A",
+          "cells": [
+            [
+              556.2,
+              233.8,
+              588.0,
+              273.2
+            ]
+          ],
+          "events": 32,
+          "notes": ""
+        },
+        {
+          "venue": "Room 6BCF",
+          "label": "6BCF",
+          "cells": [
+            [
+              615.3,
+              245.4,
+              646.1,
+              267.3
+            ],
+            [
+              583.9,
+              230.5,
+              617.4,
+              270.7
+            ],
+            [
+              613.3,
+              227.3,
+              644.0,
+              248.6
+            ]
+          ],
+          "events": 30,
+          "notes": "Merged venue; sub-rooms are non-contiguous (6F is top row, 6B/6C bottom row)."
+        },
+        {
+          "venue": "Room 6DE",
+          "label": "6DE",
+          "cells": [
+            [
+              641.9,
+              224.4,
+              670.0,
+              245.4
+            ],
+            [
+              644.0,
+              242.4,
+              672.1,
+              264.1
+            ]
+          ],
+          "events": 34,
+          "notes": "Merged venue; 6D bottom-right, 6E top-right."
+        },
+        {
+          "venue": "Room 3",
+          "label": "3",
+          "cells": [
+            [
+              612.7,
+              276.7,
+              630.4,
+              296.1
+            ]
+          ],
+          "events": 36,
+          "notes": ""
+        },
+        {
+          "venue": "Room 4",
+          "label": "4",
+          "cells": [
+            [
+              590.0,
+              279.3,
+              607.8,
+              298.8
+            ]
+          ],
+          "events": 42,
+          "notes": ""
+        },
+        {
+          "venue": "Room 5AB",
+          "label": "5AB",
+          "cells": [
+            [
+              564.7,
+              282.5,
+              579.0,
+              301.6
+            ],
+            [
+              577.0,
+              281.1,
+              592.0,
+              300.2
+            ]
+          ],
+          "events": 38,
+          "notes": "Merged 5A+5B."
+        },
+        {
+          "venue": "Room 7AB",
+          "label": "7AB",
+          "cells": [
+            [
+              639.1,
+              197.7,
+              653.6,
+              217.0
+            ],
+            [
+              651.6,
+              196.5,
+              664.4,
+              215.6
+            ]
+          ],
+          "events": 41,
+          "notes": "Merged 7A+7B."
+        },
+        {
+          "venue": "Room 9",
+          "label": "9",
+          "cells": [
+            [
+              603.8,
+              201.2,
+              621.7,
+              220.9
+            ]
+          ],
+          "events": 43,
+          "notes": ""
+        },
+        {
+          "venue": "Room 10",
+          "label": "10",
+          "cells": [
+            [
+              581.2,
+              203.8,
+              598.8,
+              223.4
+            ]
+          ],
+          "events": 38,
+          "notes": ""
+        },
+        {
+          "venue": "Room 11",
+          "label": "11",
+          "cells": [
+            [
+              556.2,
+              207.0,
+              570.6,
+              226.2
+            ],
+            [
+              568.6,
+              205.6,
+              583.2,
+              224.8
+            ]
+          ],
+          "events": 35,
+          "notes": "Map prints 11A/11B; schedule treats it as one room \"Room 11\"."
+        },
+        {
+          "venue": "Room 23ABC",
+          "label": "23ABC",
+          "cells": [
+            [
+              266.7,
+              313.2,
+              276.6,
+              331.4
+            ],
+            [
+              286.4,
+              313.2,
+              295.4,
+              330.1
+            ],
+            [
+              276.6,
+              313.2,
+              286.4,
+              330.7
+            ]
+          ],
+          "events": 42,
+          "notes": "Merged 23A+23B+23C."
+        },
+        {
+          "venue": "Room 24ABC",
+          "label": "24ABC",
+          "cells": [
+            [
+              238.4,
+              313.2,
+              247.8,
+              333.2
+            ],
+            [
+              257.2,
+              313.2,
+              266.7,
+              332.0
+            ],
+            [
+              247.8,
+              313.2,
+              257.2,
+              332.6
+            ]
+          ],
+          "events": 39,
+          "notes": "Merged 24A+24B+24C."
+        },
+        {
+          "venue": "Room 25ABC",
+          "label": "25ABC",
+          "cells": [
+            [
+              208.5,
+              313.2,
+              218.5,
+              334.7
+            ],
+            [
+              218.5,
+              313.2,
+              228.1,
+              334.1
+            ],
+            [
+              228.1,
+              313.2,
+              237.1,
+              333.4
+            ]
+          ],
+          "events": 42,
+          "notes": "Merged 25A+25B+25C."
+        },
+        {
+          "venue": "Room 26AB",
+          "label": "26AB",
+          "cells": [
+            [
+              179.7,
+              314.7,
+              189.2,
+              336.7
+            ],
+            [
+              189.2,
+              314.7,
+              199.4,
+              336.1
+            ]
+          ],
+          "events": 35,
+          "notes": "Merged 26A+26B."
+        },
+        {
+          "venue": "Room 28DE",
+          "label": "28DE",
+          "cells": [
+            [
+              110.6,
+              237.0,
+              131.3,
+              246.8
+            ],
+            [
+              110.6,
+              226.4,
+              131.3,
+              237.0
+            ]
+          ],
+          "events": 43,
+          "notes": "Merged 28D+28E (top two of the 28A-E column). Note: schedule also has \"Sala 28DE\" (1 event), same room, different venue string."
+        },
+        {
+          "venue": "Room 29AB",
+          "label": "29AB",
+          "cells": [
+            [
+              150.1,
+              216.6,
+              159.9,
+              238.3
+            ],
+            [
+              139.8,
+              216.5,
+              150.1,
+              238.3
+            ]
+          ],
+          "events": 43,
+          "notes": "Merged 29A+29B."
+        },
+        {
+          "venue": "Room 29CD",
+          "label": "29CD",
+          "cells": [
+            [
+              169.0,
+              216.6,
+              178.4,
+              238.3
+            ],
+            [
+              159.9,
+              216.8,
+              169.0,
+              238.3
+            ]
+          ],
+          "events": 39,
+          "notes": "Merged 29C+29D."
+        },
+        {
+          "venue": "Room 32AB",
+          "label": "32AB",
+          "cells": [
+            [
+              275.9,
+              216.5,
+              285.8,
+              238.4
+            ],
+            [
+              266.2,
+              216.5,
+              275.9,
+              238.4
+            ]
+          ],
+          "events": 30,
+          "notes": "Merged 32A+32B."
+        },
+        {
+          "venue": "Sails Pavilion - Autographs",
+          "label": "Sails Pavilion",
+          "cells": [
+            [
+              434.7,
+              211.3,
+              546.2,
+              325.6
+            ]
+          ],
+          "events": 258,
+          "notes": "One zone = whole Sails Pavilion blue area; shared with Portfolio Review."
+        },
+        {
+          "venue": "Sails Pavilion - Portfolio Review",
+          "label": "Sails Pavilion",
+          "cells": [
+            [
+              434.7,
+              211.3,
+              546.2,
+              325.6
+            ]
+          ],
+          "events": 77,
+          "notes": "One zone = whole Sails Pavilion blue area; shared with Autographs."
+        }
+      ]
+    },
+    "mezzanine": {
+      "page": 23,
+      "rooms": [
+        {
+          "venue": "Room 12 (Mezzanine)",
+          "label": "12",
+          "cells": [
+            [
+              532.6,
+              214.8,
+              555.6,
+              232.4
+            ]
+          ],
+          "events": 24,
+          "notes": ""
+        },
+        {
+          "venue": "Room 14AB (Mezzanine)",
+          "label": "14AB",
+          "cells": [
+            [
+              479.0,
+              203.8,
+              505.1,
+              237.8
+            ],
+            [
+              501.6,
+              201.4,
+              527.4,
+              235.3
+            ]
+          ],
+          "events": 583,
+          "notes": "Merged 14A+14B; the big gaming room (583 events)."
+        },
+        {
+          "venue": "Room 15AB (Mezzanine)",
+          "label": "15AB",
+          "cells": [
+            [
+              455.1,
+              206.3,
+              482.5,
+              240.5
+            ],
+            [
+              433.3,
+              208.9,
+              458.6,
+              242.9
+            ]
+          ],
+          "events": 175,
+          "notes": "Merged 15A+15B."
+        },
+        {
+          "venue": "Room 16AB (Mezzanine)",
+          "label": "16AB",
+          "cells": [
+            [
+              310.6,
+              223.5,
+              336.2,
+              257.1
+            ],
+            [
+              332.7,
+              221.0,
+              358.8,
+              254.7
+            ]
+          ],
+          "events": 64,
+          "notes": "Merged 16A+16B."
+        },
+        {
+          "venue": "Room 17A (Mezzanine)",
+          "label": "17A",
+          "cells": [
+            [
+              288.2,
+              225.9,
+              314.0,
+              259.6
+            ]
+          ],
+          "events": 21,
+          "notes": ""
+        },
+        {
+          "venue": "Room 17B (Mezzanine)",
+          "label": "17B",
+          "cells": [
+            [
+              265.9,
+              228.4,
+              291.6,
+              262.1
+            ]
+          ],
+          "events": 15,
+          "notes": ""
+        },
+        {
+          "venue": "Room 18 (Mezzanine)",
+          "label": "18",
+          "cells": [
+            [
+              239.0,
+              247.9,
+              263.1,
+              265.4
+            ]
+          ],
+          "events": 5,
+          "notes": ""
+        },
+        {
+          "venue": "Room 19 (Mezzanine)",
+          "label": "19",
+          "cells": [
+            [
+              237.7,
+              224.1,
+              260.8,
+              250.3
+            ]
+          ],
+          "events": 10,
+          "notes": ""
+        },
+        {
+          "venue": "West Mezzanine Terrace",
+          "label": "West Mezzanine Terrace",
+          "cells": [
+            [
+              410.4,
+              148.6,
+              480.0,
+              211.1
+            ],
+            [
+              480.0,
+              148.6,
+              529.0,
+              206.2
+            ],
+            [
+              529.0,
+              148.6,
+              571.9,
+              192.3
+            ]
+          ],
+          "events": 24,
+          "notes": "Terrace area labeled \"WEST MEZZANINE TERRACE\" on p23, east of the Outdoor Amphitheater circle, above Rooms 14/15 and 13. NOTE: the guide's WEST terrace label sits on the east side of the p23 plan (the EAST terrace label is west of the amphitheater); zone follows the printed label. 3 cells: main strip west/east of x=480 (split so the box stays within ~5pt of the rooms' slanted top edge) plus the strip north of Room 13. The beige band's tab south of the amphitheater is NOT included: pixel samples show it is painted over by the light-blue lobby fill."
+        },
+        {
+          "venue": "Room 13",
+          "label": "13",
+          "cells": [
+            [
+              529.0,
+              192.3,
+              554.1,
+              216.7
+            ]
+          ],
+          "events": 0,
+          "notes": "On the map (stacked above Room 12) but ZERO events in schedule-cci26.json. Unplaced/unused; do not show as a scheduled venue."
+        }
+      ]
+    }
+  }
+}
